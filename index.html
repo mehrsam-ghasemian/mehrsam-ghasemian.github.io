@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ریاضی هفتم، دفتر تمرین</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{--paper:#fbfcff;--grid:#dbe4f5;--ink:#1d3a8a;--text:#1b2333;--muted:#5b667d;--hl:#ffe45e;--red:#e0475b;--card:#ffffff;--ok:#1f9d63;--bad:#d93a4f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#10162b;--grid:#1d2848;--ink:#9db8ff;--text:#e8ecf8;--muted:#9aa5c2;--hl:#6b5d10;--red:#ff7a8c;--card:#18203a;--ok:#4cd697;--bad:#ff7a8c}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:"Vazirmatn",Tahoma,sans-serif;color:var(--text);line-height:1.9;background-color:var(--paper);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:860px;margin:0 auto;padding:24px 20px 60px;border-inline-start:3px solid var(--red);background:color-mix(in srgb,var(--paper) 80%,transparent)}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.3;margin:.3em 0;color:var(--ink);font-weight:800}
+h1 mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 .15em}
+h2{color:var(--ink);font-size:1.5rem;margin:2em 0 .5em}
+p{margin:.4em 0;max-width:60ch}
+.lead{color:var(--muted);font-size:1.1rem}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:18px;margin-top:20px}
+.line{position:relative;height:84px;margin:12px 6px 0;direction:ltr}
+.axis{position:absolute;left:0;right:0;top:34px;height:3px;background:var(--ink)}
+.tick{position:absolute;top:26px;width:2px;height:19px;background:var(--ink);transform:translateX(-1px)}
+.lbl{position:absolute;top:50px;transform:translateX(-50%);font-size:.85rem;color:var(--muted)}
+.dot{position:absolute;top:22px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--red);border:3px solid var(--card);box-shadow:0 0 0 2px var(--red);transition:left .35s}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+button{font:inherit;cursor:pointer;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 16px;font-weight:600}
+button:hover{background:var(--hl);color:#1b2333}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#eq{font-weight:800;direction:ltr;unicode-bidi:isolate;color:var(--ink)}
+details{background:var(--card);border:2px solid var(--grid);border-radius:12px;padding:10px 16px;margin:10px 0}
+details[open]{border-color:var(--ink)}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.q{margin:18px 0}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.q button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.q button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{min-height:1.6em;font-size:.95rem;color:var(--muted)}
+footer{margin-top:3em;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+  <p class="lead">دفتر تمرین ریاضی</p>
+  <h1>ریاضی <mark>هفتم</mark> را با دست خودت امتحان کن</h1>
+  <p class="lead">درس کوتاه، نکتهٔ مهم و چند سؤال برای محک زدن. اول با عددهای صحیح بازی کن.</p>
+
+  <section class="panel" aria-labelledby="t1">
+    <h2 id="t1" style="margin-top:0">محور عددهای صحیح</h2>
+    <div class="line" id="line"><div class="axis"></div><div class="dot" id="dot"></div></div>
+    <div class="row">
+      <button id="m3">−۳</button><button id="m1">−۱</button><button id="p1">+۱</button><button id="p3">+۳</button>
+      <button id="reset">برگرد به صفر</button>
+    </div>
+    <p>نقطه روی عدد <b id="eq">0</b> است. هرچه به راست بروی عدد بزرگ‌تر می‌شود.</p>
+  </section>
+
+  <h2>فصل‌ها</h2>
+  <p class="lead">روی هر فصل بزن تا نکتهٔ کلیدی‌اش را ببینی.</p>
+  <details><summary>راهبردهای حل مسئله</summary><p>اول مسئله را با کلمات خودت بازگو کن، بعد شکل بکش یا جدول بساز، و در آخر جواب را در صورت مسئله امتحان کن.</p></details>
+  <details><summary>عددهای صحیح</summary><p>قدر مطلق یعنی فاصله از صفر. مثلاً قدر مطلق −۵ برابر ۵ است. جمع دو عدد هم‌علامت، علامت را نگه می‌دارد.</p></details>
+  <details><summary>جبر و معادله</summary><p>در معادله هر کاری با یک طرف می‌کنی، باید با طرف دیگر هم بکنی تا تعادل حفظ شود.</p></details>
+  <details><summary>هندسه و استدلال</summary><p>مجموع زاویه‌های داخلی هر مثلث ۱۸۰ درجه است. هر ادعایی را با دلیل بنویس.</p></details>
+  <details><summary>شمارنده‌ها و عددهای اول</summary><p>عدد اول فقط دو شمارندهٔ ۱ و خودش را دارد. عدد ۱ اول نیست و ۲ تنها عدد اول زوج است.</p></details>
+  <details><summary>سطح و حجم</summary><p>مساحت مستطیل برابر طول در عرض و مساحت مثلث برابر قاعده در ارتفاع تقسیم بر ۲ است.</p></details>
+  <details><summary>آمار و احتمال</summary><p>میانگین یعنی جمع دادّه‌ها تقسیم بر تعدادشان. احتمال همیشه بین ۰ و ۱ است.</p></details>
+
+  <h2>آزمون کوچک</h2>
+  <div id="quiz"></div>
+  <p id="score" class="lead"></p>
+
+  <footer><p>Designed by Mehrsam Ghasemian</p><p>نسخهٔ اول، عنوان فصل‌ها را با کتاب درسی خودت مقایسه و اصلاح کن.</p></footer>
+</main>
+
+<script>
+var pos=0,MIN=-6,MAX=6,line=document.getElementById('line'),dot=document.getElementById('dot');
+var fa=function(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})};
+for(var i=MIN;i<=MAX;i++){var x=(i-MIN)/(MAX-MIN)*100;
+ var t=document.createElement('div');t.className='tick';t.style.left=x+'%';line.appendChild(t);
+ var l=document.createElement('div');l.className='lbl';l.style.left=x+'%';l.textContent=(i<0?'−':'')+fa(Math.abs(i));line.appendChild(l);}
+function draw(){dot.style.left=((pos-MIN)/(MAX-MIN)*100)+'%';document.getElementById('eq').textContent=(pos<0?'−':'')+Math.abs(pos);}
+function mv(d){pos=Math.max(MIN,Math.min(MAX,pos+d));draw();}
+document.getElementById('m3').onclick=function(){mv(-3)};document.getElementById('m1').onclick=function(){mv(-1)};
+document.getElementById('p1').onclick=function(){mv(1)};document.getElementById('p3').onclick=function(){mv(3)};
+document.getElementById('reset').onclick=function(){pos=0;draw()};draw();
+
+var Q=[
+ {q:'حاصل (−۳) + (−۴) چند است؟',o:['−۷','۷','−۱','۱'],a:0},
+ {q:'کدام عدد اول است؟',o:['۹','۱۵','۱۷','۲۱'],a:2},
+ {q:'جواب معادلهٔ x + ۵ = ۱۲ چیست؟',o:['۱۷','۷','۶','۱۲'],a:1}
+];
+var done=0,good=0,box=document.getElementById('quiz');
+Q.forEach(function(item,qi){
+ var d=document.createElement('div');d.className='q';
+ d.innerHTML='<b>'+fa(qi+1)+'. '+item.q+'</b><div class="opts"></div><div class="fb" aria-live="polite"></div>';
+ var opts=d.querySelector('.opts'),fb=d.querySelector('.fb'),locked=false;
+ item.o.forEach(function(txt,oi){
+  var b=document.createElement('button');b.textContent=txt;
+  b.onclick=function(){
+   if(locked)return;locked=true;done++;
+   var ok=oi===item.a;if(ok){good++;b.className='right';fb.textContent='درست است!';}
+   else{b.className='wrong';opts.children[item.a].className='right';fb.textContent='جواب درست: '+item.o[item.a];}
+   if(done===Q.length)document.getElementById('score').textContent='نتیجه: '+fa(good)+' از '+fa(Q.length);
+  };
+  opts.appendChild(b);
+ });
+ box.appendChild(d);
+});
+</script>
+</body>
+</html>
