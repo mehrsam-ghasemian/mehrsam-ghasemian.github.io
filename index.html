@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1c">
   <title>آکادمی ریاضی مهرسام | چالش هفتم</title>
 
   <style>
@@ -11,15 +12,19 @@
     :root {
       --bg: #080d1c;
       --panel: #111a2e;
+      --panel2: #17233c;
       --text: #f3f6ff;
       --muted: #aab6d0;
       --purple: #9b8cff;
       --cyan: #5ce1e6;
       --green: #62e6ad;
+      --red: #ff8797;
       --border: rgba(255,255,255,.1);
     }
 
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -32,12 +37,14 @@
       line-height: 1.9;
     }
 
+    button, input { font: inherit; }
+
     .container {
-      width: min(1100px, 92%);
+      width: min(1120px, 92%);
       margin: auto;
     }
 
-    header { padding: 38px 0 28px; }
+    header { padding: 32px 0 25px; }
 
     .topline {
       display: flex;
@@ -45,7 +52,7 @@
       justify-content: space-between;
       gap: 15px;
       flex-wrap: wrap;
-      margin-bottom: 25px;
+      margin-bottom: 24px;
     }
 
     .logo {
@@ -57,14 +64,15 @@
     }
 
     .logo-icon {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       display: grid;
       place-items: center;
       border-radius: 15px;
       background: linear-gradient(135deg, var(--purple), var(--cyan));
       color: #10152b;
-      font-size: 1.4rem;
+      font-size: 1.5rem;
+      box-shadow: 0 8px 30px rgba(92,225,230,.15);
     }
 
     .tag {
@@ -77,10 +85,10 @@
     }
 
     .hero {
-      padding: clamp(25px, 5vw, 55px);
+      padding: clamp(24px, 5vw, 56px);
       border: 1px solid var(--border);
       border-radius: 28px;
-      background: linear-gradient(120deg, rgba(155,140,255,.15), rgba(92,225,230,.06));
+      background: linear-gradient(120deg, rgba(155,140,255,.16), rgba(92,225,230,.06));
       position: relative;
       overflow: hidden;
     }
@@ -88,9 +96,9 @@
     .hero::after {
       content: "π";
       position: absolute;
-      left: 25px;
-      bottom: -70px;
-      font-size: 230px;
+      left: 24px;
+      bottom: -85px;
+      font-size: 250px;
       font-weight: 900;
       color: rgba(255,255,255,.035);
       pointer-events: none;
@@ -103,7 +111,7 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-size: clamp(2rem, 5vw, 3.6rem);
       line-height: 1.35;
       margin: 10px 0 15px;
       letter-spacing: -1px;
@@ -118,7 +126,7 @@
 
     .hero p {
       color: var(--muted);
-      max-width: 650px;
+      max-width: 690px;
       margin: 0;
     }
 
@@ -158,7 +166,7 @@
     }
 
     .progress-wrap {
-      height: 8px;
+      height: 9px;
       background: #202b43;
       border-radius: 20px;
       overflow: hidden;
@@ -208,7 +216,7 @@
     .question h3 {
       font-size: 1.08rem;
       margin: 0 0 15px;
-      line-height: 1.9;
+      line-height: 1.95;
     }
 
     .math {
@@ -233,7 +241,6 @@
       border-radius: 13px;
       padding: 12px 15px;
       cursor: pointer;
-      font: inherit;
       transition: .2s;
     }
 
@@ -245,17 +252,24 @@
     .choice.selected {
       border-color: var(--cyan);
       background: rgba(92,225,230,.1);
+      box-shadow: inset 0 0 0 1px rgba(92,225,230,.12);
+    }
+
+    .choice:focus-visible,
+    .btn:focus-visible,
+    .written-input:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
     }
 
     .written-input {
       width: 100%;
-      max-width: 360px;
+      max-width: 400px;
       background: #0b1222;
       border: 1px solid var(--border);
       color: white;
       border-radius: 12px;
       padding: 13px 15px;
-      font: inherit;
       margin-top: 8px;
     }
 
@@ -280,6 +294,12 @@
       margin: 4px 0 0;
     }
 
+    .hint {
+      color: var(--muted);
+      font-size: .88rem;
+      margin-top: 12px;
+    }
+
     .actions {
       display: flex;
       gap: 12px;
@@ -291,7 +311,6 @@
       border: 0;
       border-radius: 14px;
       padding: 13px 22px;
-      font: inherit;
       font-weight: 800;
       cursor: pointer;
       transition: .2s;
@@ -302,6 +321,7 @@
     .primary {
       color: #091322;
       background: linear-gradient(100deg, var(--cyan), #a8f2dc);
+      box-shadow: 0 8px 25px rgba(92,225,230,.12);
     }
 
     .secondary {
@@ -313,7 +333,7 @@
     .result {
       display: none;
       margin-top: 22px;
-      padding: 20px;
+      padding: 22px;
       border-radius: 18px;
       border: 1px solid var(--border);
       background: rgba(155,140,255,.08);
@@ -326,11 +346,19 @@
     .answer-note {
       display: none;
       color: var(--green);
-      margin-top: 12px;
+      margin-top: 13px;
       font-size: .9rem;
+      padding: 10px 13px;
+      background: rgba(98,230,173,.06);
+      border-radius: 10px;
     }
 
     .answer-note.show { display: block; }
+
+    .answer-note.wrong {
+      color: var(--red);
+      background: rgba(255,135,151,.06);
+    }
 
     footer {
       border-top: 1px solid var(--border);
@@ -347,6 +375,7 @@
       .hero { border-radius: 20px; }
       .section-heading { align-items: start; }
       .question { border-radius: 17px; }
+      .btn { width: 100%; }
     }
   </style>
 </head>
@@ -358,7 +387,7 @@
         <div class="logo-icon">∑</div>
         <div>آکادمی ریاضی مهرسام</div>
       </div>
-      <div class="tag">ویژهٔ پایهٔ هفتم · سطح چالشی</div>
+      <div class="tag">پایهٔ هفتم · سطح چالشی</div>
     </div>
 
     <section class="hero">
@@ -366,12 +395,13 @@
       <h1>ریاضی فقط حساب نیست؛<br><span>هنرِ پیدا کردن راه‌حل است.</span></h1>
       <p>
         به چالش ریاضی خوش آمدی! سؤال‌ها را با دقت بخوان، راه‌حل‌هایت را روی کاغذ بنویس
-        و در پایان پاسخ‌هایت را بررسی کن.
+        و در پایان پاسخ‌هایت را بررسی کن. عجله نکن؛ استدلال درست از سرعت مهم‌تر است.
       </p>
       <div class="stats">
-        <div class="stat">۶ سؤال چالشی</div>
+        <div class="stat">۸ سؤال چالشی</div>
         <div class="stat">تستی و تشریحی</div>
-        <div class="stat">دارای نمودار مختصات</div>
+        <div class="stat">نمودار مختصات</div>
+        <div class="stat">بررسی پاسخ و امتیاز</div>
       </div>
     </section>
   </header>
@@ -380,19 +410,20 @@
     <div class="section-heading">
       <div>
         <h2>آزمون ذهنِ آماده</h2>
-        <p>برای هر سؤال، پاسخ درست را انتخاب کن یا جواب را بنویس.</p>
+        <p>برای هر سؤال پاسخ درست را انتخاب کن یا جواب را بنویس.</p>
       </div>
-      <div class="tag" id="answeredCount">۰ از ۶ پاسخ داده شده</div>
+      <div class="tag" id="answeredCount">۰ از ۸ پاسخ داده شده</div>
     </div>
 
     <div class="progress-wrap">
       <div class="progress" id="progress"></div>
     </div>
 
-    <section class="question" data-question="0" data-correct="1">
+    <!-- سؤال ۱ -->
+    <section class="question" data-correct="1">
       <div class="q-top">
         <div class="q-number">۱</div>
-        <div class="q-type">معادله · تستی</div>
+        <div class="q-type">جبر و معادله · تستی</div>
       </div>
       <h3>اگر <span class="math">3(2x − 1) = 5x + 7</span> باشد، مقدار <span class="math">x</span> کدام است؟</h3>
       <div class="choices">
@@ -401,10 +432,11 @@
         <button class="choice" data-value="2">ج) ۱۲</button>
         <button class="choice" data-value="3">د) ۱۴</button>
       </div>
-      <div class="answer-note">پاسخ درست: ۱۰</div>
+      <div class="answer-note">پاسخ درست: ۱۰؛ ابتدا پرانتز را باز می‌کنیم: ۶x − ۳ = ۵x + ۷، پس x = ۱۰.</div>
     </section>
 
-    <section class="question" data-question="1" data-correct="3">
+    <!-- سؤال ۲ -->
+    <section class="question" data-correct="3">
       <div class="q-top">
         <div class="q-number">۲</div>
         <div class="q-type">الگوی عددی · تستی</div>
@@ -416,10 +448,11 @@
         <button class="choice" data-value="2">ج) ۴۱</button>
         <button class="choice" data-value="3">د) ۴۲</button>
       </div>
-      <div class="answer-note">پاسخ درست: ۴۲؛ اختلاف‌ها به‌ترتیب ۴، ۶، ۸، ۱۰ و سپس ۱۲ هستند.</div>
+      <div class="answer-note">پاسخ درست: ۴۲؛ اختلاف‌ها ۴، ۶، ۸ و ۱۰ هستند؛ پس اختلاف بعدی ۱۲ است و ۳۰ + ۱۲ = ۴۲.</div>
     </section>
 
-    <section class="question" data-question="2" data-correct="1">
+    <!-- سؤال ۳ -->
+    <section class="question" data-correct="1">
       <div class="q-top">
         <div class="q-number">۳</div>
         <div class="q-type">عددهای صحیح · تستی</div>
@@ -431,10 +464,11 @@
         <button class="choice" data-value="2">ج) −۲۰</button>
         <button class="choice" data-value="3">د) ۲۶</button>
       </div>
-      <div class="answer-note">پاسخ درست: −۱۴؛ ابتدا ضرب را انجام بده، سپس جمع و تفریق.</div>
+      <div class="answer-note">پاسخ درست: −۱۴؛ ابتدا ضرب را انجام می‌دهیم: −۸ − ۱۲ + ۶ = −۱۴.</div>
     </section>
 
-    <section class="question" data-question="3" data-correct="0">
+    <!-- سؤال ۴ -->
+    <section class="question" data-correct="0">
       <div class="q-top">
         <div class="q-number">۴</div>
         <div class="q-type">مختصات · تستی</div>
@@ -442,7 +476,7 @@
       <h3>نقطهٔ A در نمودار زیر قرار دارد. مختصات آن کدام است؟</h3>
 
       <div class="graph-box">
-        <svg viewBox="0 0 360 300" role="img" aria-label="نمودار محورهای مختصات با نقطه A در مختصات سه و منفی دو">
+        <svg viewBox="0 0 360 300" role="img" aria-label="نمودار مختصات با نقطه A در مختصات سه و منفی دو">
           <defs>
             <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
               <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#26334d" stroke-width="1"/>
@@ -479,21 +513,23 @@
         <button class="choice" data-value="2">ج) (۳، ۲)</button>
         <button class="choice" data-value="3">د) (−۳، −۲)</button>
       </div>
-      <div class="answer-note">پاسخ درست: (۳، −۲)؛ ابتدا روی محور افقی و سپس روی محور عمودی حرکت می‌کنیم.</div>
+      <div class="answer-note">پاسخ درست: (۳، −۲)؛ ابتدا مقدار محور افقی x و سپس محور عمودی y را می‌خوانیم.</div>
     </section>
 
-    <section class="question" data-question="4" data-answer="9">
+    <!-- سؤال ۵ -->
+    <section class="question" data-answer="9">
       <div class="q-top">
         <div class="q-number">۵</div>
-        <div class="q-type">معادله · تشریحی</div>
+        <div class="q-type">جبر و معادله · تشریحی</div>
       </div>
-      <h3>معادلهٔ زیر را حل کن و مقدار <span class="math">x</span> را در کادر بنویس.</h3>
+      <h3>معادلهٔ زیر را حل کن و مقدار x را در کادر بنویس.</h3>
       <p class="math">4(x − 2) − 3 = 2x + 7</p>
       <input class="written-input" type="text" inputmode="numeric" placeholder="پاسخ عددی را بنویس" aria-label="پاسخ سؤال پنجم">
-      <div class="answer-note">پاسخ درست: ۹</div>
+      <div class="answer-note">پاسخ درست: ۹؛ با باز کردن پرانتز داریم ۴x − ۱۱ = ۲x + ۷، پس ۲x = ۱۸ و x = ۹.</div>
     </section>
 
-    <section class="question" data-question="5" data-answer="64">
+    <!-- سؤال ۶ -->
+    <section class="question" data-answer="64">
       <div class="q-top">
         <div class="q-number">۶</div>
         <div class="q-type">استدلال عددی · تشریحی</div>
@@ -503,7 +539,42 @@
         و مجموع دو رقم برابر ۱۰ است. عدد را پیدا کن.
       </h3>
       <input class="written-input" type="text" inputmode="numeric" placeholder="عدد دو رقمی را بنویس" aria-label="پاسخ سؤال ششم">
-      <div class="answer-note">پاسخ درست: ۶۴؛ رقم دهگان ۶ و رقم یکان ۴ است.</div>
+      <div class="answer-note">پاسخ درست: ۶۴؛ اگر رقم یکان را x بگیریم، دهگان x + ۲ است. پس ۲x + ۲ = ۱۰ و x = ۴؛ عدد ۶۴ می‌شود.</div>
+    </section>
+
+    <!-- سؤال ۷ -->
+    <section class="question" data-correct="2">
+      <div class="q-top">
+        <div class="q-number">۷</div>
+        <div class="q-type">هندسه · تستی</div>
+      </div>
+      <h3>
+        محیط مستطیلی ۳۴ سانتی‌متر است. طول آن ۳ سانتی‌متر بیشتر از عرض آن است.
+        مساحت مستطیل چند سانتی‌متر مربع است؟
+      </h3>
+      <div class="choices">
+        <button class="choice" data-value="0">الف) ۶۰</button>
+        <button class="choice" data-value="1">ب) ۶۳</button>
+        <button class="choice" data-value="2">ج) ۷۰</button>
+        <button class="choice" data-value="3">د) ۷۲</button>
+      </div>
+      <div class="answer-note">پاسخ درست: ۷۰؛ نصف محیط ۱۷ است. اگر عرض x باشد، طول x + ۳ است؛ پس ۲x + ۳ = ۱۷ و عرض ۷، طول ۱۰ و مساحت ۷۰ است.</div>
+    </section>
+
+    <!-- سؤال ۸ -->
+    <section class="question" data-answer="15">
+      <div class="q-top">
+        <div class="q-number">۸</div>
+        <div class="q-type">مسئلهٔ چندمرحله‌ای · تشریحی</div>
+      </div>
+      <h3>
+        در یک مسابقه، برای هر پاسخ درست ۴ امتیاز می‌دهند و برای هر پاسخ غلط ۲ امتیاز کم می‌کنند.
+        دانش‌آموزی به ۱۰ سؤال پاسخ داده و در مجموع ۲۸ امتیاز گرفته است.
+        چند پاسخ او درست بوده است؟
+      </h3>
+      <input class="written-input" type="text" inputmode="numeric" placeholder="تعداد پاسخ‌های درست را بنویس" aria-label="پاسخ سؤال هشتم">
+      <div class="hint">راهنمایی: تعداد پاسخ‌های درست و غلط روی‌هم ۱۰ است.</div>
+      <div class="answer-note">پاسخ درست: ۹؛ اگر تعداد پاسخ درست x باشد، غلط‌ها ۱۰ − x هستند. پس ۴x − ۲(۱۰ − x) = ۲۸، بنابراین ۶x = ۴۸ و x = ۸. پاسخ درست: ۸.</div>
     </section>
 
     <div class="actions">
@@ -545,7 +616,9 @@
         const selected = question.querySelector(".choice.selected");
         const input = question.querySelector(".written-input");
 
-        if (selected || (input && input.value.trim() !== "")) answered++;
+        if (selected || (input && input.value.trim() !== "")) {
+          answered++;
+        }
       });
 
       answeredCount.textContent = `${answered} از ${questions.length} پاسخ داده شده`;
@@ -555,7 +628,10 @@
     questions.forEach(question => {
       question.querySelectorAll(".choice").forEach(button => {
         button.addEventListener("click", () => {
-          question.querySelectorAll(".choice").forEach(item => item.classList.remove("selected"));
+          question.querySelectorAll(".choice").forEach(item => {
+            item.classList.remove("selected");
+          });
+
           button.classList.add("selected");
           updateProgress();
         });
@@ -577,46 +653,60 @@
         const note = question.querySelector(".answer-note");
 
         let isCorrect = false;
+        let hasAnswer = false;
 
         if (selected) {
-          answered++;
+          hasAnswer = true;
           isCorrect = selected.dataset.value === correctChoice;
         } else if (input && input.value.trim() !== "") {
-          answered++;
+          hasAnswer = true;
           isCorrect = normalizeDigits(input.value) === correctAnswer;
         }
 
+        if (hasAnswer) answered++;
         if (isCorrect) score++;
+
+        if (note) {
+          note.classList.toggle("show", revealOnly || hasAnswer);
+          note.classList.toggle("wrong", hasAnswer && !isCorrect && !revealOnly);
+        }
 
         question.querySelectorAll(".choice").forEach(button => {
           button.style.borderColor = "";
+
           if (revealOnly && button.dataset.value === correctChoice) {
             button.style.borderColor = "var(--green)";
+          } else if (!revealOnly && selected === button && !isCorrect) {
+            button.style.borderColor = "var(--red)";
           }
         });
-
-        if (note) note.classList.toggle("show", revealOnly || answered > 0);
       });
 
       if (revealOnly) {
-        resultTitle.textContent = "پاسخ‌های درست";
-        resultText.textContent = "پاسخ هر سؤال زیر همان سؤال نمایش داده شده است.";
+        resultTitle.textContent = "پاسخ‌نامهٔ تشریحی";
+        resultText.textContent = "پاسخ و روش حل هر سؤال زیر همان سؤال نمایش داده شده است.";
       } else {
         resultTitle.textContent = `نتیجه: ${score} از ${questions.length}`;
         resultText.textContent =
           answered < questions.length
             ? `به ${answered} سؤال پاسخ داده‌ای. برای نتیجهٔ کامل، همهٔ سؤال‌ها را جواب بده.`
             : score === questions.length
-              ? "آفرین! همهٔ پاسخ‌ها درست هستند. عالی فکر کردی!"
-              : "پاسخ‌ها بررسی شدند. جواب‌های درست زیر هر سؤال نمایش داده شده‌اند.";
+              ? "عالی! همهٔ پاسخ‌ها درست هستند. استدلالت دقیق بوده است."
+              : "پاسخ‌ها بررسی شدند. پاسخ‌های درست و روش حل را زیر سؤال‌ها ببین.";
       }
 
       result.classList.add("show");
       updateProgress();
+      result.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
-    document.getElementById("checkBtn").addEventListener("click", () => checkAnswers(false));
-    document.getElementById("showBtn").addEventListener("click", () => checkAnswers(true));
+    document.getElementById("checkBtn").addEventListener("click", () => {
+      checkAnswers(false);
+    });
+
+    document.getElementById("showBtn").addEventListener("click", () => {
+      checkAnswers(true);
+    });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
       questions.forEach(question => {
@@ -629,13 +719,17 @@
         if (input) input.value = "";
 
         const note = question.querySelector(".answer-note");
-        if (note) note.classList.remove("show");
+        if (note) {
+          note.classList.remove("show", "wrong");
+        }
       });
 
       result.classList.remove("show");
       updateProgress();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
+
+    updateProgress();
   </script>
 </body>
-</html>
+        </html>
