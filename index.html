@@ -12,7 +12,6 @@
     :root {
       --bg: #0b1022;
       --panel: #151c37;
-      --panel-light: #1b2547;
       --text: #f4f6ff;
       --muted: #a9b4d4;
       --cyan: #55e6d1;
@@ -32,8 +31,8 @@
       color: var(--text);
       font-family: "Vazirmatn", Tahoma, sans-serif;
       background:
-        radial-gradient(ellipse at 15% 0%, rgba(88, 91, 255, .16), transparent 35%),
-        radial-gradient(ellipse at 95% 20%, rgba(85, 230, 209, .10), transparent 30%),
+        radial-gradient(ellipse at 15% 0%, rgba(88,91,255,.16), transparent 35%),
+        radial-gradient(ellipse at 95% 20%, rgba(85,230,209,.10), transparent 30%),
         var(--bg);
       line-height: 1.9;
     }
@@ -102,7 +101,6 @@
       color: var(--cyan);
       font-weight: 800;
       font-size: .9rem;
-      letter-spacing: .2px;
     }
 
     h1 {
@@ -139,7 +137,11 @@
       font-weight: 900;
     }
 
-    .hero-card strong { display: block; font-size: 1.1rem; }
+    .hero-card strong {
+      display: block;
+      font-size: 1.1rem;
+    }
+
     .hero-card small { color: var(--muted); }
 
     .stats {
@@ -179,7 +181,12 @@
       box-shadow: 0 16px 45px rgba(0,0,0,.14);
     }
 
-    .sidebar { padding: 20px; position: sticky; top: 16px; }
+    .sidebar {
+      padding: 20px;
+      position: sticky;
+      top: 16px;
+    }
+
     .side-title { margin: 0 0 14px; font-size: 1rem; }
 
     .topic {
@@ -261,6 +268,7 @@
     }
 
     .progress-wrap { margin: 18px 0 24px; }
+
     .progress-label {
       display: flex;
       justify-content: space-between;
@@ -376,14 +384,20 @@
       background: rgba(92,225,165,.1);
     }
 
-    .option.correct .letter { color: #071b12; background: var(--green); }
+    .option.correct .letter {
+      color: #071b12;
+      background: var(--green);
+    }
 
     .option.wrong {
       border-color: rgba(255,125,145,.65);
       background: rgba(255,125,145,.08);
     }
 
-    .option.wrong .letter { color: #260a11; background: var(--red); }
+    .option.wrong .letter {
+      color: #260a11;
+      background: var(--red);
+    }
 
     .written-input {
       width: 100%;
@@ -406,8 +420,18 @@
     }
 
     .feedback.show { display: block; }
-    .feedback.good { color: #b7f7d8; background: rgba(92,225,165,.09); border: 1px solid rgba(92,225,165,.2); }
-    .feedback.bad { color: #ffd0d8; background: rgba(255,125,145,.08); border: 1px solid rgba(255,125,145,.2); }
+
+    .feedback.good {
+      color: #b7f7d8;
+      background: rgba(92,225,165,.09);
+      border: 1px solid rgba(92,225,165,.2);
+    }
+
+    .feedback.bad {
+      color: #ffd0d8;
+      background: rgba(255,125,145,.08);
+      border: 1px solid rgba(255,125,145,.2);
+    }
 
     .explanation {
       display: none;
@@ -442,7 +466,10 @@
       background: linear-gradient(135deg, var(--cyan), #8ce9ff);
     }
 
-    .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(85,230,209,.15); }
+    .btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(85,230,209,.15);
+    }
 
     .btn.secondary {
       color: var(--text);
@@ -536,6 +563,7 @@
           از عددهای صحیح و جبر تا هندسه و مسئله‌های خلاقانه.
         </p>
       </div>
+
       <div class="hero-card">
         <div class="big-symbol">x + ∑</div>
         <strong>هر سؤال، یک فرصت برای قوی‌تر شدن</strong>
@@ -552,6 +580,7 @@
     <section class="workspace">
       <aside class="sidebar">
         <h2 class="side-title">مسیر یادگیری</h2>
+
         <div class="topic-list">
           <button class="topic active" data-topic="all"><span>همهٔ تمرین‌ها</span><span class="count">۸</span></button>
           <button class="topic" data-topic="integer"><span>عددهای صحیح</span><span class="count">۲</span></button>
@@ -559,6 +588,7 @@
           <button class="topic" data-topic="geometry"><span>هندسه</span><span class="count">۲</span></button>
           <button class="topic" data-topic="logic"><span>استدلال</span><span class="count">۱</span></button>
         </div>
+
         <div class="side-note">
           <strong style="color:var(--purple)">نکتهٔ طلایی</strong><br>
           قبل از انتخاب گزینه، راه‌حل را روی کاغذ بنویس. در سؤال‌های چالشی، دلیل رسیدن به جواب از خود جواب مهم‌تر است.
@@ -571,6 +601,7 @@
             <h2>کارگاه حل مسئله</h2>
             <p>یک سؤال را انتخاب کن و با دقت حلش کن.</p>
           </div>
+
           <div class="mode" aria-label="نوع تمرین">
             <button class="active" id="modeAll">همه</button>
             <button id="modeUnsolved">حل‌نشده‌ها</button>
@@ -605,6 +636,8 @@
 
   <footer>
     ساخته‌شده برای یادگیری ریاضی هفتم · <strong>مهرسام قاسمیان ملکشاه</strong>
+    <br>
+    با تشکر از دبیر محترم، جناب آقای موسی‌زاده موسوی
   </footer>
 
   <script>
@@ -640,9 +673,8 @@
         textAfter: "باشد، مقدار عبارت زیر را پیدا کن:",
         formulaAfter: "2x − 5",
         options: ["۲۱", "۲۷", "۲۹", "۳۲"],
-        answer: 2,
-        explanation: "با کم کردن ۲x از دو طرف، x−۷=۹ و بنابراین x=۱۶. پس ۲x−۵ = ۳۲−۵ = ۲۷. گزینهٔ درست ۲۷ است.",
-        fixAnswer: 1
+        answer: 1,
+        explanation: "با کم کردن ۲x از دو طرف، x−۷=۹ و بنابراین x=۱۶. پس ۲x−۵ = ۳۲−۵ = ۲۷."
       },
       {
         topic: "algebra",
@@ -693,9 +725,6 @@
       }
     ];
 
-    // اصلاح پاسخ سؤال ۳: مقدار 2x−5 برابر 27 است.
-    questions[2].answer = 1;
-
     const state = {
       index: 0,
       topic: "all",
@@ -708,7 +737,6 @@
 
     const letters = ["الف", "ب", "ج", "د"];
     const area = document.getElementById("questionArea");
-    const resultBox = document.getElementById("result");
 
     function visibleIndexes() {
       return questions.map((q, i) => i).filter(i => {
@@ -716,10 +744,6 @@
         const unsolvedMatch = !state.unsolvedOnly || !state.checked[i];
         return topicMatch && unsolvedMatch;
       });
-    }
-
-    function currentVisiblePosition() {
-      return visibleIndexes().indexOf(state.index);
     }
 
     function render() {
@@ -734,6 +758,7 @@
 
       const solved = state.checked.filter(Boolean).length;
       const score = state.correct.filter(Boolean).length;
+
       document.getElementById("statTotal").textContent = questions.length;
       document.getElementById("statSolved").textContent = solved;
       document.getElementById("statScore").textContent = score;
@@ -741,28 +766,32 @@
       document.getElementById("progressFill").style.width = `${solved / questions.length * 100}%`;
 
       if (!visible.length) {
-        area.innerHTML = `<div class="question-card">
-          <h3>همهٔ سؤال‌های این بخش را پاسخ داده‌ای.</h3>
-          <p style="color:var(--muted)">می‌توانی بخش دیگری را انتخاب کنی یا حالت «همه» را بزن.</p>
-          <button class="btn primary" id="showAllBtn">نمایش همهٔ سؤال‌ها</button>
-        </div>`;
+        area.innerHTML = `
+          <div class="question-card">
+            <h3>همهٔ سؤال‌های این بخش را پاسخ داده‌ای.</h3>
+            <p style="color:var(--muted)">می‌توانی بخش دیگری را انتخاب کنی یا حالت «همه» را بزن.</p>
+            <button class="btn primary" id="showAllBtn">نمایش همهٔ سؤال‌ها</button>
+          </div>`;
+
         document.getElementById("showAllBtn").onclick = () => {
           state.unsolvedOnly = false;
           render();
         };
+
         document.getElementById("questionCounter").textContent = "پایان این بخش";
         document.getElementById("prevBtn").disabled = true;
         document.getElementById("nextBtn").disabled = true;
-        resultBox.classList.remove("show");
         return;
       }
 
       if (!visible.includes(state.index)) state.index = visible[0];
+
       const q = questions[state.index];
       const position = visible.indexOf(state.index);
 
       document.getElementById("questionCounter").textContent =
         `سؤال ${position + 1} از ${visible.length}`;
+
       document.getElementById("prevBtn").disabled = position <= 0;
       document.getElementById("nextBtn").disabled = position >= visible.length - 1;
 
@@ -776,12 +805,14 @@
         ${q.textAfter || ""} ${q.formulaAfter ? `<span class="math">${q.formulaAfter}</span>` : ""}</h3>`;
 
       let answerArea = "";
+
       if (q.type === "choice") {
         answerArea = `<div class="options">
           ${q.options.map((option, i) => {
             let className = "option";
             if (state.checked[state.index] && i === q.answer) className += " correct";
             if (state.checked[state.index] && state.answers[state.index] === i && i !== q.answer) className += " wrong";
+
             return `<button class="${className}" data-option="${i}" ${state.checked[state.index] ? "disabled" : ""}>
               <span class="letter">${letters[i]}</span><span>${option}</span>
             </button>`;
@@ -796,7 +827,9 @@
       const checked = state.checked[state.index];
       const feedbackClass = checked ? (state.correct[state.index] ? "good" : "bad") : "";
       const feedbackText = checked
-        ? (state.correct[state.index] ? "درست است! عالی پیش رفتی." : `این پاسخ درست نیست. پاسخ صحیح: ${q.type === "choice" ? q.options[q.answer] : q.answer}`)
+        ? (state.correct[state.index]
+          ? "درست است! عالی پیش رفتی."
+          : `این پاسخ درست نیست. پاسخ صحیح: ${q.type === "choice" ? q.options[q.answer] : q.answer}`)
         : "";
 
       area.innerHTML = `<article class="question-card">
@@ -829,25 +862,24 @@
       }
 
       document.getElementById("checkBtn").onclick = checkAnswer;
+
       document.getElementById("hintBtn").onclick = () => {
         state.hints[state.index] = !state.hints[state.index];
         render();
       };
+
       document.getElementById("showAnswerBtn").onclick = () => {
         state.hints[state.index] = true;
-        if (!state.checked[state.index]) {
-          state.checked[state.index] = true;
-          state.correct[state.index] = false;
-        }
+        state.checked[state.index] = true;
+        state.correct[state.index] = false;
         render();
       };
-
-      resultBox.classList.remove("show");
     }
 
     function normalizeNumber(value) {
       const persian = "۰۱۲۳۴۵۶۷۸۹";
       const arabic = "٠١٢٣٤٥٦٧٨٩";
+
       return String(value ?? "")
         .replace(/[۰-۹]/g, d => persian.indexOf(d))
         .replace(/[٠-٩]/g, d => arabic.indexOf(d))
@@ -866,12 +898,9 @@
         return;
       }
 
-      let isCorrect;
-      if (q.type === "choice") {
-        isCorrect = Number(answer) === q.answer;
-      } else {
-        isCorrect = normalizeNumber(answer) === normalizeNumber(q.answer);
-      }
+      const isCorrect = q.type === "choice"
+        ? Number(answer) === q.answer
+        : normalizeNumber(answer) === normalizeNumber(q.answer);
 
       state.checked[i] = true;
       state.correct[i] = isCorrect;
@@ -881,6 +910,7 @@
     document.getElementById("prevBtn").onclick = () => {
       const visible = visibleIndexes();
       const position = visible.indexOf(state.index);
+
       if (position > 0) {
         state.index = visible[position - 1];
         render();
@@ -890,6 +920,7 @@
     document.getElementById("nextBtn").onclick = () => {
       const visible = visibleIndexes();
       const position = visible.indexOf(state.index);
+
       if (position < visible.length - 1) {
         state.index = visible[position + 1];
         render();
