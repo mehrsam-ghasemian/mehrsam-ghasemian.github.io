@@ -1,1308 +1,641 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ریاضی هفتم | آکادمی مهرسام</title>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-
-:root {
-    --bg: #f5f6ff;
-    --primary: #5546e8;
-    --dark: #20234f;
-    --text: #242744;
-    --muted: #8589a8;
-    --white: #fff;
-    --purple-light: #eeebff;
-    --blue: #e8f3ff;
-    --pink: #fff0f5;
-    --green: #e7f9ef;
-    --border: #ececf6;
-    --shadow: 0 12px 35px rgba(43, 39, 103, .07);
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: "Vazirmatn", Tahoma, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.9;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button {
-    font: inherit;
-    cursor: pointer;
-}
-
-.container {
-    max-width: 1120px;
-    margin: auto;
-    padding: 0 22px;
-}
-
-/* نوار بالای سایت */
-
-header {
-    background: rgba(255,255,255,.9);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    backdrop-filter: blur(15px);
-}
-
-.nav {
-    max-width: 1120px;
-    margin: auto;
-    padding: 14px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-weight: 900;
-    color: var(--dark);
-}
-
-.brand-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 15px;
-    display: grid;
-    place-items: center;
-    color: white;
-    font-size: 23px;
-    background: linear-gradient(135deg, #7768ff, #4536ce);
-    box-shadow: 0 6px 15px #5546e844;
-}
-
-.brand small {
-    display: block;
-    font-size: 11px;
-    color: var(--muted);
-    font-weight: 500;
-}
-
-nav {
-    display: flex;
-    gap: 25px;
-    font-size: 14px;
-    color: #626784;
-}
-
-nav a:hover {
-    color: var(--primary);
-}
-
-.nav-button {
-    background: var(--primary);
-    color: white;
-    padding: 10px 20px;
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-/* بخش معرفی */
-
-.hero {
-    padding: 70px 0 55px;
-    overflow: hidden;
-    position: relative;
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    width: 420px;
-    height: 420px;
-    background: #dedaff;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: .55;
-    top: -160px;
-    right: -130px;
-    z-index: -1;
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    width: 350px;
-    height: 350px;
-    background: #d9edff;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: .7;
-    bottom: -130px;
-    left: -100px;
-    z-index: -1;
-}
-
-.hero-grid {
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    align-items: center;
-    gap: 50px;
-}
-
-.tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 14px;
-    background: #fff;
-    border: 1px solid #e5e2ff;
-    color: var(--primary);
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 20px;
-}
-
-.hero h1 {
-    font-size: clamp(32px, 5vw, 54px);
-    line-height: 1.55;
-    color: var(--dark);
-    font-weight: 900;
-    margin-bottom: 16px;
-}
-
-.hero h1 span {
-    color: var(--primary);
-    position: relative;
-}
-
-.hero p {
-    color: var(--muted);
-    max-width: 520px;
-    font-size: 15px;
-}
-
-.hero-actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 28px;
-}
-
-.primary-btn,
-.secondary-btn {
-    padding: 13px 24px;
-    border-radius: 13px;
-    font-weight: 700;
-    border: none;
-    transition: .2s;
-}
-
-.primary-btn {
-    background: var(--primary);
-    color: white;
-    box-shadow: 0 7px 18px #5546e833;
-}
-
-.primary-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 24px #5546e844;
-}
-
-.secondary-btn {
-    background: white;
-    color: var(--dark);
-    border: 1px solid var(--border);
-}
-
-.secondary-btn:hover {
-    background: var(--purple-light);
-}
-
-.hero-art {
-    background: linear-gradient(145deg, #6555f2, #3426a8);
-    border-radius: 32px;
-    min-height: 310px;
-    padding: 30px;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 25px 55px #5546e833;
-    display: grid;
-    place-items: center;
-}
-
-.hero-art::before {
-    content: "";
-    position: absolute;
-    width: 250px;
-    height: 250px;
-    border: 1px solid #ffffff35;
-    border-radius: 50%;
-    top: -90px;
-    right: -70px;
-}
-
-.hero-art::after {
-    content: "";
-    position: absolute;
-    width: 200px;
-    height: 200px;
-    border: 1px solid #ffffff35;
-    border-radius: 50%;
-    bottom: -100px;
-    left: -50px;
-}
-
-.math-card {
-    background: #ffffffee;
-    border-radius: 22px;
-    padding: 28px;
-    width: 100%;
-    max-width: 330px;
-    text-align: center;
-    transform: rotate(-2deg);
-    box-shadow: 0 15px 35px #211a7533;
-    z-index: 1;
-}
-
-.math-card .equation {
-    font-size: 38px;
-    font-weight: 900;
-    color: var(--primary);
-    direction: ltr;
-}
-
-.math-card p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 10px;
-}
-
-.float {
-    position: absolute;
-    background: white;
-    border-radius: 15px;
-    padding: 10px 15px;
-    font-weight: 800;
-    color: var(--primary);
-    box-shadow: var(--shadow);
-    z-index: 2;
-}
-
-.float.one {
-    top: 25px;
-    right: 25px;
-    transform: rotate(8deg);
-}
-
-.float.two {
-    bottom: 25px;
-    left: 25px;
-    transform: rotate(-7deg);
-}
-
-/* آمار */
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 65px;
-}
-
-.stat {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 20px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    box-shadow: var(--shadow);
-}
-
-.stat-icon {
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
-    border-radius: 14px;
-    font-size: 22px;
-}
-
-.stat:nth-child(1) .stat-icon { background: var(--purple-light); }
-.stat:nth-child(2) .stat-icon { background: var(--blue); }
-.stat:nth-child(3) .stat-icon { background: var(--green); }
-
-.stat strong {
-    display: block;
-    font-size: 23px;
-    color: var(--dark);
-    line-height: 1.4;
-}
-
-.stat small {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-/* عنوان بخش‌ها */
-
-.section {
-    margin-bottom: 70px;
-}
-
-.section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 20px;
-    margin-bottom: 25px;
-}
-
-.section-head h2 {
-    font-size: 26px;
-    color: var(--dark);
-    font-weight: 900;
-}
-
-.section-head p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.section-label {
-    color: var(--primary);
-    font-size: 12px;
-    font-weight: 800;
-    display: block;
-    margin-bottom: 5px;
-}
-
-/* کارت فصل‌ها */
-
-.chapters {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.chapter {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 22px;
-    transition: .25s;
-    position: relative;
-    overflow: hidden;
-}
-
-.chapter:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 35px #5546e81a;
-    border-color: #d6d0ff;
-}
-
-.chapter-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-}
-
-.chapter-icon {
-    width: 52px;
-    height: 52px;
-    display: grid;
-    place-items: center;
-    border-radius: 16px;
-    font-size: 24px;
-}
-
-.chapter:nth-child(3n+1) .chapter-icon {
-    background: var(--purple-light);
-}
-
-.chapter:nth-child(3n+2) .chapter-icon {
-    background: var(--blue);
-}
-
-.chapter:nth-child(3n) .chapter-icon {
-    background: var(--pink);
-}
-
-.chapter-number {
-    font-size: 12px;
-    color: #a1a4bb;
-    font-weight: 700;
-}
-
-.chapter h3 {
-    font-size: 17px;
-    color: var(--dark);
-    margin-bottom: 8px;
-}
-
-.chapter p {
-    color: var(--muted);
-    font-size: 12px;
-    min-height: 48px;
-}
-
-.chapter-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-    color: var(--primary);
-    font-size: 12px;
-    font-weight: 800;
-}
-
-/* آزمون */
-
-.quiz-section {
-    background: linear-gradient(135deg, #24265a, #4b3fc2);
-    border-radius: 28px;
-    padding: 35px;
-    color: white;
-    position: relative;
-    overflow: hidden;
-}
-
-.quiz-section::after {
-    content: "؟";
-    position: absolute;
-    font-size: 280px;
-    font-weight: 900;
-    color: #ffffff08;
-    left: 20px;
-    bottom: -160px;
-    pointer-events: none;
-}
-
-.quiz-section .section-head h2 {
-    color: white;
-}
-
-.quiz-section .section-head p {
-    color: #c8c9ef;
-}
-
-.quiz-box {
-    background: white;
-    color: var(--text);
-    border-radius: 20px;
-    padding: 25px;
-    position: relative;
-    z-index: 1;
-}
-
-.quiz-progress {
-    height: 7px;
-    background: #eeedfa;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-bottom: 20px;
-}
-
-.quiz-progress div {
-    height: 100%;
-    width: 0;
-    background: linear-gradient(90deg, #9a8cff, #5546e8);
-    transition: .3s;
-}
-
-.quiz-meta {
-    display: flex;
-    justify-content: space-between;
-    color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 15px;
-}
-
-#question {
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--dark);
-    margin-bottom: 20px;
-}
-
-.answers {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.answer {
-    border: 1px solid var(--border);
-    background: #fafaff;
-    padding: 13px;
-    border-radius: 12px;
-    text-align: right;
-    color: var(--text);
-    transition: .2s;
-}
-
-.answer:hover {
-    border-color: var(--primary);
-    background: var(--purple-light);
-}
-
-.answer.correct {
-    background: #e7f9ef;
-    border-color: #36b77a;
-    color: #147a47;
-}
-
-.answer.wrong {
-    background: #fff0f0;
-    border-color: #e66b7c;
-    color: #bd2e45;
-}
-
-.answer:disabled {
-    cursor: default;
-}
-
-.feedback {
-    min-height: 45px;
-    margin-top: 15px;
-    font-size: 13px;
-    color: var(--muted);
-}
-
-.quiz-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-#nextQuestion {
-    margin-top: 0;
-}
-
-#nextQuestion:disabled {
-    opacity: .4;
-    cursor: not-allowed;
-}
-
-/* محور اعداد */
-
-.number-tool {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 28px;
-    box-shadow: var(--shadow);
-}
-
-.number-line {
-    height: 100px;
-    position: relative;
-    margin: 20px 5px 0;
-    direction: ltr;
-}
-
-.axis {
-    position: absolute;
-    top: 35px;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--primary);
-}
-
-.tick {
-    position: absolute;
-    top: 27px;
-    width: 2px;
-    height: 18px;
-    background: var(--primary);
-    transform: translateX(-1px);
-}
-
-.number-label {
-    position: absolute;
-    top: 52px;
-    transform: translateX(-50%);
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.number-dot {
-    position: absolute;
-    top: 23px;
-    width: 25px;
-    height: 25px;
-    margin-left: -12px;
-    border-radius: 50%;
-    background: #ff6485;
-    border: 3px solid white;
-    box-shadow: 0 0 0 2px #ff6485;
-    transition: left .3s;
-}
-
-.number-controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.number-controls button {
-    border: 1px solid var(--border);
-    background: #f8f7ff;
-    color: var(--primary);
-    padding: 8px 18px;
-    border-radius: 10px;
-    font-weight: 800;
-}
-
-.number-controls button:hover {
-    background: var(--purple-light);
-}
-
-#numberValue {
-    color: var(--primary);
-    font-size: 20px;
-    font-weight: 900;
-}
-
-/* پاورقی */
-
-footer {
-    background: #20234f;
-    color: white;
-    padding: 35px 20px;
-    text-align: center;
-}
-
-footer p {
-    color: #b7b9d9;
-    font-size: 13px;
-}
-
-.footer-brand {
-    font-size: 20px;
-    font-weight: 900;
-    margin-bottom: 8px;
-}
-
-/* نمایش موبایل */
-
-@media (max-width: 850px) {
-    .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آکادمی ریاضی مهرسام | چالش هفتم</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --bg: #080d1c;
+      --panel: #111a2e;
+      --text: #f3f6ff;
+      --muted: #aab6d0;
+      --purple: #9b8cff;
+      --cyan: #5ce1e6;
+      --green: #62e6ad;
+      --border: rgba(255,255,255,.1);
     }
 
-    .hero-art {
-        min-height: 260px;
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 10% 5%, rgba(116,91,255,.18), transparent 35%),
+        radial-gradient(ellipse at 90% 30%, rgba(52,220,222,.10), transparent 30%),
+        var(--bg);
+      line-height: 1.9;
     }
 
-    .chapters {
-        grid-template-columns: repeat(2, 1fr);
+    .container {
+      width: min(1100px, 92%);
+      margin: auto;
     }
 
-    .stats {
-        gap: 10px;
+    header { padding: 38px 0 28px; }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
     }
 
-    .stat {
-        padding: 15px;
-    }
-}
-
-@media (max-width: 600px) {
-    .nav {
-        flex-wrap: wrap;
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      font-size: 1.05rem;
     }
 
-    nav {
-        width: 100%;
-        justify-content: space-between;
-        gap: 10px;
-        font-size: 12px;
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      color: #10152b;
+      font-size: 1.4rem;
     }
 
-    .nav-button {
-        display: none;
+    .tag {
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      background: rgba(92,225,230,.06);
+      padding: 6px 13px;
+      border-radius: 30px;
+      font-size: .85rem;
     }
 
     .hero {
-        padding-top: 45px;
+      padding: clamp(25px, 5vw, 55px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background: linear-gradient(120deg, rgba(155,140,255,.15), rgba(92,225,230,.06));
+      position: relative;
+      overflow: hidden;
     }
 
-    .hero h1 {
-        font-size: 34px;
+    .hero::after {
+      content: "π";
+      position: absolute;
+      left: 25px;
+      bottom: -70px;
+      font-size: 230px;
+      font-weight: 900;
+      color: rgba(255,255,255,.035);
+      pointer-events: none;
     }
 
-    .hero-art {
-        min-height: 230px;
-        padding: 20px;
+    .eyebrow {
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: .9rem;
     }
 
-    .math-card {
-        padding: 20px;
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.35;
+      margin: 10px 0 15px;
+      letter-spacing: -1px;
     }
 
-    .math-card .equation {
-        font-size: 30px;
+    h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0;
     }
 
     .stats {
-        grid-template-columns: 1fr;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 25px;
     }
 
-    .chapters {
-        grid-template-columns: 1fr;
+    .stat {
+      padding: 9px 15px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      color: #dbe4ff;
+      font-size: .9rem;
     }
 
-    .section-head {
-        align-items: start;
-        flex-direction: column;
+    main { padding: 10px 0 55px; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 35px 0 18px;
     }
 
-    .section-head h2 {
-        font-size: 22px;
+    h2 { margin: 0; font-size: 1.5rem; }
+
+    .section-heading p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
     }
 
-    .quiz-section {
-        padding: 20px;
+    .progress-wrap {
+      height: 8px;
+      background: #202b43;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 18px 0 25px;
     }
 
-    .quiz-box {
-        padding: 18px;
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--purple), var(--cyan));
+      transition: width .3s ease;
     }
 
-    .answers {
-        grid-template-columns: 1fr;
+    .question {
+      background: linear-gradient(145deg, rgba(23,35,60,.96), rgba(15,24,42,.96));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(18px, 3vw, 28px);
+      margin-bottom: 18px;
+      box-shadow: 0 12px 35px rgba(0,0,0,.12);
     }
 
-    .number-tool {
-        padding: 18px;
+    .q-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
     }
-}
-</style>
+
+    .q-number {
+      display: grid;
+      place-items: center;
+      min-width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(155,140,255,.15);
+      color: #c5bbff;
+      font-weight: 900;
+    }
+
+    .q-type {
+      color: var(--cyan);
+      font-size: .8rem;
+      margin-right: auto;
+    }
+
+    .question h3 {
+      font-size: 1.08rem;
+      margin: 0 0 15px;
+      line-height: 1.9;
+    }
+
+    .math {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .choice {
+      text-align: right;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.035);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 12px 15px;
+      cursor: pointer;
+      font: inherit;
+      transition: .2s;
+    }
+
+    .choice:hover {
+      border-color: var(--purple);
+      transform: translateY(-2px);
+    }
+
+    .choice.selected {
+      border-color: var(--cyan);
+      background: rgba(92,225,230,.1);
+    }
+
+    .written-input {
+      width: 100%;
+      max-width: 360px;
+      background: #0b1222;
+      border: 1px solid var(--border);
+      color: white;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font: inherit;
+      margin-top: 8px;
+    }
+
+    .graph-box {
+      margin: 18px 0;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: #0b1324;
+    }
+
+    .graph-box svg {
+      display: block;
+      width: 100%;
+      max-height: 330px;
+    }
+
+    .graph-caption {
+      color: var(--muted);
+      text-align: center;
+      font-size: .82rem;
+      margin: 4px 0 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 22px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .primary {
+      color: #091322;
+      background: linear-gradient(100deg, var(--cyan), #a8f2dc);
+    }
+
+    .secondary {
+      color: var(--text);
+      background: #202b43;
+      border: 1px solid var(--border);
+    }
+
+    .result {
+      display: none;
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(155,140,255,.08);
+    }
+
+    .result.show { display: block; }
+    .result h3 { margin: 0 0 8px; }
+    .result p { color: var(--muted); margin: 5px 0; }
+
+    .answer-note {
+      display: none;
+      color: var(--green);
+      margin-top: 12px;
+      font-size: .9rem;
+    }
+
+    .answer-note.show { display: block; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 0 35px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    footer strong { color: var(--cyan); }
+
+    @media (max-width: 620px) {
+      .choices { grid-template-columns: 1fr; }
+      .hero { border-radius: 20px; }
+      .section-heading { align-items: start; }
+      .question { border-radius: 17px; }
+    }
+  </style>
 </head>
 
 <body>
-
-<header>
-    <div class="nav">
-        <a href="#" class="brand">
-            <span class="brand-icon">∑</span>
-            <span>
-                آکادمی ریاضی مهرسام
-                <small>دفتر تمرین تعاملی پایه هفتم</small>
-            </span>
-        </a>
-
-        <nav>
-            <a href="#chapters">فصل‌ها</a>
-            <a href="#quiz">آزمون</a>
-            <a href="#number">ابزار ریاضی</a>
-        </nav>
-
-        <a href="#quiz" class="nav-button">شروع تمرین ←</a>
+  <header class="container">
+    <div class="topline">
+      <div class="logo">
+        <div class="logo-icon">∑</div>
+        <div>آکادمی ریاضی مهرسام</div>
+      </div>
+      <div class="tag">ویژهٔ پایهٔ هفتم · سطح چالشی</div>
     </div>
-</header>
-
-<main class="container">
 
     <section class="hero">
-        <div class="hero-grid">
+      <div class="eyebrow">فکر کن، کشف کن، حل کن</div>
+      <h1>ریاضی فقط حساب نیست؛<br><span>هنرِ پیدا کردن راه‌حل است.</span></h1>
+      <p>
+        به چالش ریاضی خوش آمدی! سؤال‌ها را با دقت بخوان، راه‌حل‌هایت را روی کاغذ بنویس
+        و در پایان پاسخ‌هایت را بررسی کن.
+      </p>
+      <div class="stats">
+        <div class="stat">۶ سؤال چالشی</div>
+        <div class="stat">تستی و تشریحی</div>
+        <div class="stat">دارای نمودار مختصات</div>
+      </div>
+    </section>
+  </header>
 
-            <div>
-                <div class="tag">✦ یادگیری با تمرین و بازی</div>
+  <main class="container">
+    <div class="section-heading">
+      <div>
+        <h2>آزمون ذهنِ آماده</h2>
+        <p>برای هر سؤال، پاسخ درست را انتخاب کن یا جواب را بنویس.</p>
+      </div>
+      <div class="tag" id="answeredCount">۰ از ۶ پاسخ داده شده</div>
+    </div>
 
-                <h1>
-                    ریاضی هفتم را
-                    <span>با دست خودت</span>
-                    امتحان کن!
-                </h1>
+    <div class="progress-wrap">
+      <div class="progress" id="progress"></div>
+    </div>
 
-                <p>
-                    اینجا ریاضی فقط خواندنی نیست!
-                    یاد بگیر، تمرین کن، آزمون بده و قدم‌به‌قدم
-                    به یک ریاضی‌دان حرفه‌ای تبدیل شو.
-                </p>
-
-                <div class="hero-actions">
-                    <a href="#chapters" class="primary-btn">شروع یادگیری ←</a>
-                    <a href="#quiz" class="secondary-btn">آزمون بده</a>
-                </div>
-            </div>
-
-            <div class="hero-art">
-                <div class="float one">✦ یادگیری هوشمند</div>
-
-                <div class="math-card">
-                    <div style="font-size:13px;color:#8589a8">
-                        امروز یک قدم جلوتر
-                    </div>
-                    <div class="equation">x + 5 = 12</div>
-                    <p>با تمرین، همه‌چیز ساده‌تر می‌شود!</p>
-                </div>
-
-                <div class="float two">√ ریاضی جذاب</div>
-            </div>
-
-        </div>
+    <section class="question" data-question="0" data-correct="1">
+      <div class="q-top">
+        <div class="q-number">۱</div>
+        <div class="q-type">معادله · تستی</div>
+      </div>
+      <h3>اگر <span class="math">3(2x − 1) = 5x + 7</span> باشد، مقدار <span class="math">x</span> کدام است؟</h3>
+      <div class="choices">
+        <button class="choice" data-value="0">الف) ۸</button>
+        <button class="choice" data-value="1">ب) ۱۰</button>
+        <button class="choice" data-value="2">ج) ۱۲</button>
+        <button class="choice" data-value="3">د) ۱۴</button>
+      </div>
+      <div class="answer-note">پاسخ درست: ۱۰</div>
     </section>
 
-    <section class="stats">
-        <div class="stat">
-            <div class="stat-icon">📚</div>
-            <div>
-                <strong>۹ فصل</strong>
-                <small>آموزش و تمرین</small>
-            </div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-icon">✏️</div>
-            <div>
-                <strong>تمرین تعاملی</strong>
-                <small>یادگیری با انجام دادن</small>
-            </div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-icon">🏆</div>
-            <div>
-                <strong>آزمون آنلاین</strong>
-                <small>سنجش پیشرفت</small>
-            </div>
-        </div>
+    <section class="question" data-question="1" data-correct="3">
+      <div class="q-top">
+        <div class="q-number">۲</div>
+        <div class="q-type">الگوی عددی · تستی</div>
+      </div>
+      <h3>در دنبالهٔ زیر، عدد بعدی چیست؟ <span class="math">2, 6, 12, 20, 30, ...</span></h3>
+      <div class="choices">
+        <button class="choice" data-value="0">الف) ۳۶</button>
+        <button class="choice" data-value="1">ب) ۴۰</button>
+        <button class="choice" data-value="2">ج) ۴۱</button>
+        <button class="choice" data-value="3">د) ۴۲</button>
+      </div>
+      <div class="answer-note">پاسخ درست: ۴۲؛ اختلاف‌ها به‌ترتیب ۴، ۶، ۸، ۱۰ و سپس ۱۲ هستند.</div>
     </section>
 
-    <section id="chapters" class="section">
-
-        <div class="section-head">
-            <div>
-                <span class="section-label">مسیر یادگیری</span>
-                <h2>فصل‌های ریاضی هفتم</h2>
-                <p>یک فصل را انتخاب کن و یادگیری را شروع کن.</p>
-            </div>
-        </div>
-
-        <div class="chapters">
-
-            <a href="#quiz" class="chapter">
-                <div class="chapter-top">
-                    <div class="chapter-icon">🧩</div>
-                    <span class="chapter-number">فصل ۰۱</span>
-                </div>
-                <h3>راهبردهای حل مسئله</h3>
-                <p>یادگیری روش‌های حل مسئله و پیدا کردن راه‌حل‌های خلاقانه.</p>
-                <div class="chapter-link">شروع یادگیری <span>←</span></div>
-            </a>
-
-            <a href="#number" class="chapter">
-                <div class="chapter-top">
-                    <div class="chapter-icon">➕</div>
-                    <span class="chapter-number">فصل ۰۲</span>
-                </div>
-                <h3>عددهای صحیح</h3>
-                <p>جمع، تفریق، ضرب و تقسیم عددهای مثبت و منفی.</p>
-                <div class="chapter-link">شروع یادگیری <span>←</span></div>
-            </a>
-
-            <a href="#quiz" class="chapter">
-                <div class="chapter-top">
-                    <div class="chapter-icon">𝑥</div>
-                    <span class="chapter-number">فصل ۰۳</span>
-                </div>
-                <h3>جبر و معادله</h3>
-                <p>آشنایی با عبارت‌های جبری و حل معادله‌های ساده.</p>
-                <div class="chapter-link">شروع یادگیری <span>←</span></div>
-            </a>
-
-            <a href="#quiz" class="chapter">
-                <div class="chapter-top">
-                    <div class="chapter-icon">📐</div>
-                    <span class="chapter-number">فصل ۰۴</span>
-                </div>
-                <h3>هندسه و استدلال</h3>
-                <p>شناخت زاویه‌ها، شکل‌ها و استدلال‌های هندسی.</p>
-                <div class="chapter-link">شروع یادگیری <span>←</span></div>
-            </a>
-
-            <a href="#quiz" class="chapter">
-                <div class="chapter-top">
-                    <div class="chapter-icon">🔢</div>
-                    <span class="chapter-number">فصل ۰۵</span>
-                </div>
-                <h3>شمارنده‌ها و عددهای اول</h3>
-                <p>آشنایی با شمارنده‌ها، مضرب‌ها و عددهای اول.</p>
-                <div class="chapter-link">شروع یادگیری <span>←</span></div>
-            </a>
-
-            <a href="#quiz" class="chapter">
-                <div class="chapter-top">
-                    <div class="chapter-icon">📦</div>
-                    <span class="chapter-number">فصل ۰۶</span>
-                </div>
-                <h3>سطح و حجم</h3>
-                <p>محاسبه مساحت، حجم و شناخت شکل‌های هندسی.</p>
-                <div class="chapter-link">شروع یادگیری <span>←</span></div>
-            </a>
-
-            <a href="#quiz" class="chapter">
-                <div class="chapter-top">
-                    <div class="chapter-icon">√</div>
-                    <span class="chapter-number">فصل ۰۷</span>
-                </div>
-                <h3>توان و جذر</h3>
-                <p>آشنایی با توان، ریشه دوم و محاسبات مربوط به آن‌ها.</p>
-                <div class="chapter-link">شروع یادگیری <span>←</span></div>
-            </a>
-
-            <a href="#quiz" class="chapter">
-                <div class="chapter-top">
-                    <div class="chapter-icon">↗</div>
-                    <span class="chapter-number">فصل ۰۸</span>
-                </div>
-                <h3>بردار و مختصات</h3>
-                <p>آشنایی با بردارها، مختصات و حرکت در صفحه.</p>
-                <div class="chapter-link">شروع یادگیری <span>←</span></div>
-            </a>
-
-            <a href="#quiz" class="chapter">
-                <div class="chapter-top">
-                    <div class="chapter-icon">📊</div>
-                    <span class="chapter-number">فصل ۰۹</span>
-                </div>
-                <h3>آمار و احتمال</h3>
-                <p>جمع‌آوری داده‌ها، نمودارها و احتمال رخدادها.</p>
-                <div class="chapter-link">شروع یادگیری <span>←</span></div>
-            </a>
-
-        </div>
+    <section class="question" data-question="2" data-correct="1">
+      <div class="q-top">
+        <div class="q-number">۳</div>
+        <div class="q-type">عددهای صحیح · تستی</div>
+      </div>
+      <h3>حاصل عبارت زیر کدام است؟ <span class="math">−8 + 3 × (−4) − (−6)</span></h3>
+      <div class="choices">
+        <button class="choice" data-value="0">الف) −۲۶</button>
+        <button class="choice" data-value="1">ب) −۱۴</button>
+        <button class="choice" data-value="2">ج) −۲۰</button>
+        <button class="choice" data-value="3">د) ۲۶</button>
+      </div>
+      <div class="answer-note">پاسخ درست: −۱۴؛ ابتدا ضرب را انجام بده، سپس جمع و تفریق.</div>
     </section>
 
-    <section id="quiz" class="section quiz-section">
+    <section class="question" data-question="3" data-correct="0">
+      <div class="q-top">
+        <div class="q-number">۴</div>
+        <div class="q-type">مختصات · تستی</div>
+      </div>
+      <h3>نقطهٔ A در نمودار زیر قرار دارد. مختصات آن کدام است؟</h3>
 
-        <div class="section-head">
-            <div>
-                <span class="section-label" style="color:#c5bfff">خودت را بسنج</span>
-                <h2>آزمون کوچک ریاضی</h2>
-                <p>به سؤال‌ها پاسخ بده و نتیجه‌ات را ببین.</p>
-            </div>
-        </div>
+      <div class="graph-box">
+        <svg viewBox="0 0 360 300" role="img" aria-label="نمودار محورهای مختصات با نقطه A در مختصات سه و منفی دو">
+          <defs>
+            <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#26334d" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect x="30" y="15" width="300" height="270" fill="url(#grid)"/>
+          <line x1="30" y1="135" x2="340" y2="135" stroke="#aab6d0" stroke-width="2"/>
+          <line x1="180" y1="285" x2="180" y2="10" stroke="#aab6d0" stroke-width="2"/>
+          <path d="M340 135 l-9 -5 v10 z" fill="#aab6d0"/>
+          <path d="M180 10 l-5 9 h10 z" fill="#aab6d0"/>
+          <g fill="#aab6d0" font-size="11" text-anchor="middle">
+            <text x="210" y="151">1</text><text x="240" y="151">2</text>
+            <text x="270" y="151">3</text><text x="300" y="151">4</text>
+            <text x="150" y="151">−1</text><text x="120" y="151">−2</text>
+            <text x="90" y="151">−3</text><text x="60" y="151">−4</text>
+            <text x="168" y="108">1</text><text x="168" y="78">2</text>
+            <text x="168" y="48">3</text><text x="168" y="168">−1</text>
+            <text x="168" y="198">−2</text><text x="168" y="228">−3</text>
+            <text x="168" y="258">−4</text>
+            <text x="326" y="124" fill="#5ce1e6" font-size="15">x</text>
+            <text x="190" y="24" fill="#5ce1e6" font-size="15">y</text>
+          </g>
+          <line x1="270" y1="135" x2="270" y2="195" stroke="#9b8cff" stroke-dasharray="4 4" stroke-width="2"/>
+          <line x1="180" y1="195" x2="270" y2="195" stroke="#9b8cff" stroke-dasharray="4 4" stroke-width="2"/>
+          <circle cx="270" cy="195" r="6" fill="#5ce1e6" stroke="#ffffff" stroke-width="2"/>
+          <text x="282" y="190" fill="#ffffff" font-size="15" font-weight="700">A</text>
+        </svg>
+        <p class="graph-caption">هر خانه در این نمودار، یک واحد است.</p>
+      </div>
 
-        <div class="quiz-box">
-
-            <div class="quiz-progress">
-                <div id="progress"></div>
-            </div>
-
-            <div class="quiz-meta">
-                <span id="questionNumber">سؤال ۱ از ۹</span>
-                <span id="scoreLabel">امتیاز: ۰</span>
-            </div>
-
-            <h3 id="question">سؤال آزمون</h3>
-
-            <div class="answers" id="answers"></div>
-
-            <div class="feedback" id="feedback" aria-live="polite"></div>
-
-            <div class="quiz-bottom">
-                <span id="explanation" style="font-size:13px;color:#8589a8"></span>
-                <button id="nextQuestion" class="primary-btn" disabled>
-                    سؤال بعدی ←
-                </button>
-            </div>
-
-        </div>
+      <div class="choices">
+        <button class="choice" data-value="0">الف) (۳، −۲)</button>
+        <button class="choice" data-value="1">ب) (−۲، ۳)</button>
+        <button class="choice" data-value="2">ج) (۳، ۲)</button>
+        <button class="choice" data-value="3">د) (−۳، −۲)</button>
+      </div>
+      <div class="answer-note">پاسخ درست: (۳، −۲)؛ ابتدا روی محور افقی و سپس روی محور عمودی حرکت می‌کنیم.</div>
     </section>
 
-    <section id="number" class="section">
-
-        <div class="section-head">
-            <div>
-                <span class="section-label">ابزار تعاملی</span>
-                <h2>با محور اعداد بازی کن</h2>
-                <p>حرکت به چپ عدد را کوچک‌تر و حرکت به راست آن را بزرگ‌تر می‌کند.</p>
-            </div>
-        </div>
-
-        <div class="number-tool">
-
-            <div class="number-line" id="numberLine">
-                <div class="axis"></div>
-                <div class="number-dot" id="numberDot"></div>
-            </div>
-
-            <div class="number-controls">
-                <button onclick="move(-3)">−۳</button>
-                <button onclick="move(-1)">−۱</button>
-                <span id="numberValue">۰</span>
-                <button onclick="move(1)">+۱</button>
-                <button onclick="move(3)">+۳</button>
-                <button onclick="resetNumber()">شروع از صفر</button>
-            </div>
-
-        </div>
+    <section class="question" data-question="4" data-answer="9">
+      <div class="q-top">
+        <div class="q-number">۵</div>
+        <div class="q-type">معادله · تشریحی</div>
+      </div>
+      <h3>معادلهٔ زیر را حل کن و مقدار <span class="math">x</span> را در کادر بنویس.</h3>
+      <p class="math">4(x − 2) − 3 = 2x + 7</p>
+      <input class="written-input" type="text" inputmode="numeric" placeholder="پاسخ عددی را بنویس" aria-label="پاسخ سؤال پنجم">
+      <div class="answer-note">پاسخ درست: ۹</div>
     </section>
 
-</main>
+    <section class="question" data-question="5" data-answer="64">
+      <div class="q-top">
+        <div class="q-number">۶</div>
+        <div class="q-type">استدلال عددی · تشریحی</div>
+      </div>
+      <h3>
+        یک عدد دو رقمی داریم. رقم دهگان آن ۲ واحد بیشتر از رقم یکان است
+        و مجموع دو رقم برابر ۱۰ است. عدد را پیدا کن.
+      </h3>
+      <input class="written-input" type="text" inputmode="numeric" placeholder="عدد دو رقمی را بنویس" aria-label="پاسخ سؤال ششم">
+      <div class="answer-note">پاسخ درست: ۶۴؛ رقم دهگان ۶ و رقم یکان ۴ است.</div>
+    </section>
 
-<footer>
-    <div class="footer-brand">آکادمی ریاضی مهرسام</div>
-    <p>ساخته شده برای یادگیری بهتر ریاضی</p>
-    <p style="margin-top:8px">طراح و سازنده: مهرسام قاسمیان ملکشاه</p>
-</footer>
+    <div class="actions">
+      <button class="btn primary" id="checkBtn">بررسی پاسخ‌ها</button>
+      <button class="btn secondary" id="showBtn">نمایش پاسخ‌ها</button>
+      <button class="btn secondary" id="resetBtn">شروع دوباره</button>
+    </div>
 
-<script>
-/* آزمون */
+    <div class="result" id="result" aria-live="polite">
+      <h3 id="resultTitle"></h3>
+      <p id="resultText"></p>
+    </div>
+  </main>
 
-const questions = [
-    {
-        q: "حاصل (−۳) + (−۴) چیست؟",
-        options: ["−۷", "۷", "−۱", "۱"],
-        answer: 0,
-        explain: "دو عدد منفی را جمع می‌کنیم؛ قدر مطلق‌ها جمع و علامت منفی حفظ می‌شود."
-    },
-    {
-        q: "حاصل ۵ + (−۳) × ۲ چیست؟",
-        options: ["۴", "−۱", "۱۶", "−۱۶"],
-        answer: 1,
-        explain: "ابتدا ضرب را انجام می‌دهیم: (−۳)×۲=−۶ و سپس ۵−۶=−۱."
-    },
-    {
-        q: "اگر x + ۵ = ۱۲ باشد، x چند است؟",
-        options: ["۱۷", "۷", "۶", "۱۲"],
-        answer: 1,
-        explain: "از دو طرف معادله ۵ کم می‌کنیم؛ پس x=۱۲−۵=۷."
-    },
-    {
-        q: "کدام عدد اول است؟",
-        options: ["۹", "۱۵", "۱۷", "۲۱"],
-        answer: 2,
-        explain: "عدد ۱۷ فقط دو شمارنده مثبت دارد: ۱ و ۱۷."
-    },
-    {
-        q: "مجموع زاویه‌های داخلی مثلث چند درجه است؟",
-        options: ["۹۰", "۱۸۰", "۲۷۰", "۳۶۰"],
-        answer: 1,
-        explain: "مجموع زاویه‌های داخلی هر مثلث برابر ۱۸۰ درجه است."
-    },
-    {
-        q: "مساحت مستطیل با طول ۸ و عرض ۳ چقدر است؟",
-        options: ["۱۱", "۲۲", "۲۴", "۳۲"],
-        answer: 2,
-        explain: "مساحت مستطیل برابر طول ضرب‌در عرض است: ۸×۳=۲۴."
-    },
-    {
-        q: "حاصل ۲ به توان ۳ چیست؟",
-        options: ["۶", "۸", "۹", "۱۲"],
-        answer: 1,
-        explain: "۲ به توان ۳ یعنی ۲×۲×۲ که برابر ۸ است."
-    },
-    {
-        q: "مختصات نقطه‌ای که ۳ واحد به راست و ۲ واحد به بالا حرکت کرده چیست؟",
-        options: ["(۳،۲)", "(۲،۳)", "(−۳،۲)", "(۳،−۲)"],
-        answer: 0,
-        explain: "حرکت به راست مختصات افقی را مثبت و حرکت به بالا مختصات عمودی را مثبت می‌کند."
-    },
-    {
-        q: "میانگین عددهای ۴، ۶ و ۸ چقدر است؟",
-        options: ["۴", "۵", "۶", "۸"],
-        answer: 2,
-        explain: "میانگین برابر مجموع داده‌ها تقسیم بر تعداد آن‌هاست: (۴+۶+۸)÷۳=۶."
+  <footer>
+    ساخته‌شده با علاقه به ریاضی توسط <strong>مهرسام قاسمیان ملکشاه</strong>
+  </footer>
+
+  <script>
+    const questions = [...document.querySelectorAll(".question")];
+    const progress = document.getElementById("progress");
+    const answeredCount = document.getElementById("answeredCount");
+    const result = document.getElementById("result");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultText = document.getElementById("resultText");
+
+    function normalizeDigits(value) {
+      return value
+        .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+        .replace(/\s/g, "")
+        .replace(/[−–]/g, "-");
     }
-];
 
-let current = 0;
-let score = 0;
-let locked = false;
+    function updateProgress() {
+      let answered = 0;
 
-const question = document.getElementById("question");
-const answers = document.getElementById("answers");
-const feedback = document.getElementById("feedback");
-const progress = document.getElementById("progress");
-const questionNumber = document.getElementById("questionNumber");
-const scoreLabel = document.getElementById("scoreLabel");
-const nextButton = document.getElementById("nextQuestion");
+      questions.forEach(question => {
+        const selected = question.querySelector(".choice.selected");
+        const input = question.querySelector(".written-input");
 
-function fa(number) {
-    return String(number).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
-}
+        if (selected || (input && input.value.trim() !== "")) answered++;
+      });
 
-function renderQuestion() {
-    locked = false;
-    const item = questions[current];
+      answeredCount.textContent = `${answered} از ${questions.length} پاسخ داده شده`;
+      progress.style.width = `${(answered / questions.length) * 100}%`;
+    }
 
-    question.textContent = item.q;
-    answers.innerHTML = "";
-    feedback.textContent = "";
-    nextButton.disabled = true;
+    questions.forEach(question => {
+      question.querySelectorAll(".choice").forEach(button => {
+        button.addEventListener("click", () => {
+          question.querySelectorAll(".choice").forEach(item => item.classList.remove("selected"));
+          button.classList.add("selected");
+          updateProgress();
+        });
+      });
 
-    questionNumber.textContent =
-        "سؤال " + fa(current + 1) + " از " + fa(questions.length);
-
-    scoreLabel.textContent = "امتیاز: " + fa(score);
-
-    progress.style.width = (current / questions.length * 100) + "%";
-
-    item.options.forEach((option, index) => {
-        const button = document.createElement("button");
-        button.className = "answer";
-        button.textContent = option;
-
-        button.onclick = () => chooseAnswer(index, button);
-
-        answers.appendChild(button);
+      const input = question.querySelector(".written-input");
+      if (input) input.addEventListener("input", updateProgress);
     });
-}
 
-function chooseAnswer(index, button) {
-    if (locked) return;
+    function checkAnswers(revealOnly = false) {
+      let score = 0;
+      let answered = 0;
 
-    locked = true;
+      questions.forEach(question => {
+        const correctChoice = question.dataset.correct;
+        const correctAnswer = question.dataset.answer;
+        const selected = question.querySelector(".choice.selected");
+        const input = question.querySelector(".written-input");
+        const note = question.querySelector(".answer-note");
 
-    const item = questions[current];
-    const buttons = answers.querySelectorAll("button");
+        let isCorrect = false;
 
-    buttons.forEach(b => b.disabled = true);
+        if (selected) {
+          answered++;
+          isCorrect = selected.dataset.value === correctChoice;
+        } else if (input && input.value.trim() !== "") {
+          answered++;
+          isCorrect = normalizeDigits(input.value) === correctAnswer;
+        }
 
-    if (index === item.answer) {
-        score++;
-        button.classList.add("correct");
-        feedback.textContent = "آفرین! پاسخ درست است.";
-        feedback.style.color = "#16804a";
-    } else {
-        button.classList.add("wrong");
-        buttons[item.answer].classList.add("correct");
-        feedback.textContent = "پاسخ درست: " + item.options[item.answer];
-        feedback.style.color = "#c33a50";
+        if (isCorrect) score++;
+
+        question.querySelectorAll(".choice").forEach(button => {
+          button.style.borderColor = "";
+          if (revealOnly && button.dataset.value === correctChoice) {
+            button.style.borderColor = "var(--green)";
+          }
+        });
+
+        if (note) note.classList.toggle("show", revealOnly || answered > 0);
+      });
+
+      if (revealOnly) {
+        resultTitle.textContent = "پاسخ‌های درست";
+        resultText.textContent = "پاسخ هر سؤال زیر همان سؤال نمایش داده شده است.";
+      } else {
+        resultTitle.textContent = `نتیجه: ${score} از ${questions.length}`;
+        resultText.textContent =
+          answered < questions.length
+            ? `به ${answered} سؤال پاسخ داده‌ای. برای نتیجهٔ کامل، همهٔ سؤال‌ها را جواب بده.`
+            : score === questions.length
+              ? "آفرین! همهٔ پاسخ‌ها درست هستند. عالی فکر کردی!"
+              : "پاسخ‌ها بررسی شدند. جواب‌های درست زیر هر سؤال نمایش داده شده‌اند.";
+      }
+
+      result.classList.add("show");
+      updateProgress();
     }
 
-    document.getElementById("explanation").textContent = item.explain;
+    document.getElementById("checkBtn").addEventListener("click", () => checkAnswers(false));
+    document.getElementById("showBtn").addEventListener("click", () => checkAnswers(true));
 
-    scoreLabel.textContent = "امتیاز: " + fa(score);
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      questions.forEach(question => {
+        question.querySelectorAll(".choice").forEach(button => {
+          button.classList.remove("selected");
+          button.style.borderColor = "";
+        });
 
-    progress.style.width = ((current + 1) / questions.length * 100) + "%";
+        const input = question.querySelector(".written-input");
+        if (input) input.value = "";
 
-    nextButton.disabled = false;
-    nextButton.textContent =
-        current === questions.length - 1 ? "دیدن نتیجه" : "سؤال بعدی ←";
-}
+        const note = question.querySelector(".answer-note");
+        if (note) note.classList.remove("show");
+      });
 
-nextButton.onclick = () => {
-    if (current < questions.length - 1) {
-        current++;
-        renderQuestion();
-    } else {
-        showResult();
-    }
-};
-
-function showResult() {
-    question.textContent = "آزمون تمام شد!";
-    answers.innerHTML = "";
-    feedback.textContent =
-        "امتیاز تو: " + fa(score) + " از " + fa(questions.length);
-
-    document.getElementById("explanation").textContent =
-        score === questions.length
-        ? "عالی بود! همه سؤال‌ها را درست پاسخ دادی."
-        : "با مرور پاسخ‌ها می‌توانی نتیجه بهتری بگیری.";
-
-    questionNumber.textContent = "پایان آزمون";
-    nextButton.textContent = "شروع دوباره";
-    nextButton.disabled = false;
-
-    nextButton.onclick = () => {
-        current = 0;
-        score = 0;
-        nextButton.onclick = null;
-        renderQuestion();
-        nextButton.onclick = nextQuestionHandler;
-    };
-}
-
-function nextQuestionHandler() {
-    if (current < questions.length - 1) {
-        current++;
-        renderQuestion();
-    } else {
-        showResult();
-    }
-}
-
-renderQuestion();
-
-/* محور اعداد */
-
-let position = 0;
-const min = -6;
-const max = 6;
-const numberLine = document.getElementById("numberLine");
-const numberDot = document.getElementById("numberDot");
-
-for (let i = min; i <= max; i++) {
-    const x = (i - min) / (max - min) * 100;
-
-    const tick = document.createElement("div");
-    tick.className = "tick";
-    tick.style.left = x + "%";
-    numberLine.appendChild(tick);
-
-    const label = document.createElement("div");
-    label.className = "number-label";
-    label.style.left = x + "%";
-    label.textContent = fa(i);
-    numberLine.appendChild(label);
-}
-
-function drawNumber() {
-    numberDot.style.left =
-        ((position - min) / (max - min) * 100) + "%";
-
-    document.getElementById("numberValue").textContent = fa(position);
-}
-
-function move(amount) {
-    position = Math.max(min, Math.min(max, position + amount));
-    drawNumber();
-}
-
-function resetNumber() {
-    position = 0;
-    drawNumber();
-}
-
-drawNumber();
-</script>
-
+      result.classList.remove("show");
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
 </body>
 </html>
